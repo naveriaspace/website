@@ -85,6 +85,8 @@ figcaption{margin-top:14px;font-size:16px}
 .js .in>.frame img{translate:0 0}
 .backers li:nth-child(2){--d:.12s}.backers li:nth-child(3){--d:.24s}
 
+.side p{color:#fff;text-shadow:0 0 22px rgba(4,10,34,.6),0 1px 3px rgba(4,10,34,.35)}
+
 /* sideways reel */
 #workshop{background:#000;position:relative}
 .reel{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
