@@ -4,871 +4,123 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Naveria Space</title>
+<meta name="description" content="Naveria Space designs and builds high-speed UAV systems in India: airframe, avionics, flight software and simulation.">
+<meta name="theme-color" content="#05070d">
+<meta property="og:title" content="Naveria Space">
+<meta property="og:description" content="Building India's supersonic future.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.naveria.space/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="favicon.png">
-<link rel="preload" as="image" href="uav.webp" type="image/webp" fetchpriority="high">
-<link rel="preload" as="font" href="fonts/NevanRUS.woff2" type="font/woff2" crossorigin>
-<style>
-@font-face {
-  font-family: 'Nevan RUS';
-  src: url('fonts/NevanRUS.woff2') format('woff2');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Barlow';
-  src: url('fonts/barlow-300.woff2') format('woff2');
-  font-weight: 300;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Barlow';
-  src: url('fonts/barlow-400.woff2') format('woff2');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Barlow';
-  src: url('fonts/barlow-500.woff2') format('woff2');
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Barlow';
-  src: url('fonts/barlow-300-italic.woff2') format('woff2');
-  font-weight: 300;
-  font-style: italic;
-  font-display: swap;
-}
-</style>
-<style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  :root {
-    --bg:      #191c19;
-    --gold:    #C88F4D;
-    --gold-lt: #FFBD59;
-    --white:   #F4F1EA;
-    --muted:   #9A9D98;
-    --line:    rgba(244,241,234,0.10);
-    --panel:   #151815;
-  }
-
-  html { scroll-behavior: smooth; }
-  body {
-    background: var(--bg);
-    color: var(--white);
-    font-family: 'Barlow', sans-serif;
-    font-weight: 300;
-    overflow-x: hidden;
-  }
-
-  nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 24px 56px;
-    background: transparent;
-  }
-  .nav-logo { display: flex; align-items: center; text-decoration: none; }
-  .nav-logo-text { display: flex; align-items: baseline; gap: 6px; line-height: 1; }
-  .nav-logo-naveria,
-  .nav-logo-space {
-    font-family: 'Nevan RUS', serif;
-    font-weight: 400;
-    font-size: 20px;
-  }
-  .nav-logo-naveria { color: var(--white); }
-  .nav-logo-space { color: var(--gold); }
-  .nav-links {
-    display: flex;
-    gap: 32px;
-    list-style: none;
-    align-items: center;
-  }
-  .nav-links a {
-    font-size: 15px;
-    font-weight: 400;
-    color: rgba(244,241,234,0.62);
-    text-decoration: none;
-    transition: color 0.25s;
-  }
-  .nav-links a:hover { color: var(--white); }
-  .nav-cta {
-    color: var(--white) !important;
-    border: 1px solid rgba(244,241,234,0.22);
-    padding: 8px 16px;
-    border-radius: 999px;
-    transition: border-color 0.25s, color 0.25s, background 0.25s !important;
-  }
-  .nav-cta:hover {
-    border-color: var(--gold);
-    color: var(--white) !important;
-    background: rgba(200,143,77,0.12);
-  }
-  .nav-toggle {
-    display: none;
-    width: 40px;
-    height: 40px;
-    border: none;
-    background: transparent;
-    cursor: pointer;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    gap: 6px;
-    padding: 0;
-    flex-shrink: 0;
-  }
-  .nav-toggle span {
-    display: block;
-    width: 18px;
-    height: 1.5px;
-    background: var(--white);
-    transition: transform 0.25s, opacity 0.25s;
-  }
-  .nav-toggle.is-open span:first-child { transform: translateY(3.75px) rotate(45deg); }
-  .nav-toggle.is-open span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
-
-  #hero {
-    position: relative;
-    width: 100%;
-    height: 100vh;
-    min-height: 640px;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-  }
-  .hero-bg { position: absolute; inset: 0; overflow: hidden; }
-  .hero-bg picture {
-    width: 100%;
-    height: 100%;
-    display: block;
-  }
-  .hero-bg img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 62% 68%;
-    transform-origin: 58% 64%;
-    display: block;
-    will-change: transform;
-  }
-  .hero-overlay {
-    position: absolute;
-    inset: 0;
-    background:
-      linear-gradient(
-        to right,
-        rgba(25,28,25,0.78) 0%,
-        rgba(25,28,25,0.42) 28%,
-        rgba(25,28,25,0.08) 54%,
-        rgba(25,28,25,0.18) 100%
-      ),
-      linear-gradient(
-        to bottom,
-        rgba(25,28,25,0.22) 0%,
-        rgba(25,28,25,0.02) 28%,
-        rgba(25,28,25,0.08) 76%,
-        rgba(25,28,25,0.90) 100%
-      );
-  }
-  .hero-content {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    align-items: flex-start;
-    width: 100%;
-    height: 100%;
-    padding: 18vh 56px 64px;
-  }
-  .hero-copy { max-width: none; }
-  .hero-headline {
-    font-family: 'Barlow', sans-serif;
-    font-size: clamp(36px, 6.8vw, 88px);
-    font-weight: 500;
-    line-height: 0.95;
-    letter-spacing: -0.04em;
-    color: var(--white);
-    max-width: 11.5em;
-  }
-  .hero-line {
-    display: block;
-    opacity: 0;
-    animation: heroIn 0.9s ease 0.2s forwards;
-  }
-  .hero-line-is {
-    font-weight: 300;
-    font-style: italic;
-    color: var(--gold);
-    animation-delay: 0.42s;
-  }
-  .hero-subline {
-    font-size: clamp(18px, 1.7vw, 24px);
-    font-weight: 300;
-    line-height: 1.4;
-    color: rgba(244,241,234,0.82);
-    max-width: 24em;
-    margin-top: 26px;
-    opacity: 0;
-    animation: heroIn 0.9s ease 0.7s forwards;
-  }
-  @keyframes heroIn {
-    from { opacity: 0; transform: translateY(12px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .section-wrap {
-    padding: 128px 56px;
-    border-top: 1px solid var(--line);
-  }
-  .section-inner { max-width: 1080px; margin: 0 auto; }
-  .section-label {
-    font-size: 13px;
-    font-weight: 400;
-    color: var(--muted);
-    margin-bottom: 28px;
-  }
-
-  .work-lead {
-    font-size: clamp(20px, 2.4vw, 26px);
-    font-weight: 300;
-    line-height: 1.5;
-    letter-spacing: -0.02em;
-    max-width: 620px;
-    color: rgba(244,241,234,0.78);
-  }
-  .work-pillars {
-    list-style: none;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 28px 40px;
-    margin-top: 48px;
-    padding-top: 28px;
-    border-top: 1px solid var(--line);
-    max-width: 720px;
-  }
-  .pillar-name {
-    display: block;
-    font-size: 15px;
-    font-weight: 400;
-    color: var(--white);
-    margin-bottom: 6px;
-  }
-  .pillar-note {
-    display: block;
-    font-size: 14px;
-    line-height: 1.55;
-    color: rgba(244,241,234,0.42);
-  }
-  .hiring-header {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 24px;
-    flex-wrap: wrap;
-  }
-  .section-title {
-    font-size: clamp(32px, 4vw, 44px);
-    font-weight: 400;
-    letter-spacing: -0.03em;
-    line-height: 1.15;
-  }
-  .section-title em { font-style: italic; font-weight: 300; color: var(--gold); }
-  .hiring-copy {
-    font-size: 16px;
-    line-height: 1.7;
-    color: rgba(244,241,234,0.52);
-    max-width: 320px;
-  }
-  .hiring-link {
-    display: inline-block;
-    margin-top: 28px;
-    font-size: 16px;
-    font-weight: 400;
-    color: var(--gold);
-    text-decoration: none;
-    border-bottom: 1px solid rgba(200,143,77,0.35);
-    padding-bottom: 2px;
-    transition: color 0.25s, border-color 0.25s;
-  }
-  .hiring-link:hover { color: var(--gold-lt); border-color: var(--gold-lt); }
-
-  .founders-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 72px 64px;
-  }
-  .founder-item {
-    display: flex;
-    flex-direction: column;
-    gap: 22px;
-    align-items: flex-start;
-    max-width: 460px;
-  }
-  .founder-photo {
-    width: 112px;
-    height: 112px;
-    border-radius: 50%;
-    object-fit: cover;
-    object-position: center top;
-    flex-shrink: 0;
-  }
-  .founder-name {
-    font-size: 22px;
-    font-weight: 500;
-    letter-spacing: -0.02em;
-    margin-bottom: 4px;
-  }
-  .founder-role {
-    font-size: 13px;
-    color: var(--gold);
-    margin-bottom: 16px;
-  }
-  .founder-bio {
-    font-size: 15px;
-    line-height: 1.7;
-    color: rgba(244,241,234,0.55);
-  }
-  .founder-bio + .founder-bio { margin-top: 12px; }
-  .founder-link {
-    display: inline-block;
-    margin-top: 18px;
-    font-size: 14px;
-    color: var(--muted);
-    text-decoration: none;
-    transition: color 0.25s;
-  }
-  .founder-link:hover { color: var(--gold); }
-
-  #contact {
-    text-align: left;
-    padding: 128px 56px 112px;
-    border-top: 1px solid var(--line);
-  }
-  .contact-inner {
-    max-width: 1080px;
-    margin: 0 auto;
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 40px;
-    flex-wrap: wrap;
-  }
-  .contact-headline {
-    font-size: clamp(32px, 4vw, 44px);
-    font-weight: 400;
-    letter-spacing: -0.03em;
-    line-height: 1.15;
-    max-width: 480px;
-  }
-  .contact-headline em { font-style: italic; font-weight: 300; color: var(--gold); }
-  .contact-actions {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 14px;
-  }
-  .contact-btn {
-    display: inline-block;
-    font-size: 15px;
-    font-weight: 400;
-    color: var(--bg);
-    background: var(--gold);
-    padding: 12px 22px;
-    border-radius: 999px;
-    text-decoration: none;
-    transition: background 0.25s;
-  }
-  .contact-btn:hover { background: var(--gold-lt); }
-  .contact-email {
-    font-size: 15px;
-    color: var(--muted);
-    text-decoration: none;
-    transition: color 0.25s;
-  }
-  .contact-email:hover { color: var(--gold); }
-
-  footer {
-    border-top: 1px solid var(--line);
-    padding: 28px 56px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .footer-logo {
-    display: flex;
-    align-items: baseline;
-    gap: 6px;
-  }
-  .footer-logo .fl-naveria,
-  .footer-logo .fl-space {
-    font-family: 'Nevan RUS', serif;
-    font-size: 14px;
-  }
-  .footer-logo .fl-naveria { color: var(--muted); }
-  .footer-logo .fl-space { color: var(--gold); }
-  .footer-copy {
-    font-size: 13px;
-    color: var(--muted);
-  }
-  .footer-copy a {
-    color: var(--muted);
-    text-decoration: none;
-  }
-  .footer-copy a:hover { color: var(--gold); }
-
-  .reveal {
-    opacity: 0;
-    transform: translateY(16px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
-  }
-  .reveal.visible { opacity: 1; transform: translateY(0); }
-  .reveal-delay-1 { transition-delay: 0.08s; }
-  .reveal-delay-2 { transition-delay: 0.16s; }
-
-  #jet-canvas {
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background: transparent;
-  }
-  #hero, .section-wrap, #contact, footer { position: relative; z-index: 1; }
-  nav { z-index: 100; }
-  body { isolation: isolate; }
-
-  ::-webkit-scrollbar { width: 6px; }
-  ::-webkit-scrollbar-track { background: var(--bg); }
-  ::-webkit-scrollbar-thumb { background: rgba(200,143,77,0.45); }
-  * { scrollbar-width: thin; scrollbar-color: rgba(200,143,77,0.45) var(--bg); }
-
-  @media (max-width: 860px) {
-    .nav-toggle { display: flex; }
-    .nav-links {
-      display: none;
-      position: absolute;
-      top: 100%;
-      left: 0;
-      right: 0;
-      flex-direction: column;
-      align-items: stretch;
-      gap: 0;
-      padding: 8px 24px 24px;
-      background: rgba(25,28,25,0.97);
-      border-bottom: 1px solid var(--line);
-      z-index: 120;
-    }
-    .nav-links.is-open { display: flex; }
-    .nav-links a { display: block; padding: 14px 0; font-size: 17px; }
-    .nav-cta { display: inline-block; margin-top: 8px; width: fit-content; }
-  }
-  @media (max-width: 900px) {
-    nav { padding: 18px 24px; }
-    .section-wrap { padding: 88px 24px; }
-    .hero-content { padding: 112px 24px 48px; }
-    .hero-copy { max-width: none; }
-    .founders-row { grid-template-columns: 1fr; gap: 40px; }
-    .work-pillars { grid-template-columns: 1fr; gap: 22px; max-width: none; }
-    #contact { padding: 88px 24px 80px; }
-    .contact-inner { align-items: flex-start; }
-    footer { padding: 24px; flex-direction: column; gap: 10px; text-align: center; }
-  }
-  @media (max-width: 600px) {
-    .hero-headline { font-size: clamp(32px, 9vw, 44px); }
-    .hero-subline { font-size: 18px; margin-top: 20px; }
-  }
-</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;display=swap">
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div id="veil" aria-hidden="true"></div>
 
-<canvas id="jet-canvas"></canvas>
-
-<!-- NAV -->
-<nav id="nav">
-  <a href="#" class="nav-logo">
-    <span class="nav-logo-text"><span class="nav-logo-naveria">Naveria</span><span class="nav-logo-space">Space</span></span>
-  </a>
+<nav id="nav" aria-label="Main">
+  <a href="#top" class="logo"><img src="img/naveria.svg" width="1301" height="260" alt="Naveria"></a>
   <ul class="nav-links">
     <li><a href="#work">Work</a></li>
+    <li><a href="#investors">Investors</a></li>
     <li><a href="#team">Team</a></li>
-    <li class="nav-priority"><a href="careers/">Careers</a></li>
-    <li class="nav-priority"><a href="https://cal.com/naveria.space" target="_blank" class="nav-cta">Book a call</a></li>
+    <li><a href="careers/">Careers</a></li>
+    <li><a href="https://cal.com/naveria.space" target="_blank" rel="noopener" class="nav-cta">Book a call</a></li>
   </ul>
-  <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false">
-    <span></span><span></span>
-  </button>
+  <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
 </nav>
 
-<!-- HERO -->
-<section id="hero">
-  <div class="hero-bg">
-    <picture>
-      <source type="image/webp" srcset="uav.webp">
-      <img id="heroBg" src="uav.jpg" width="1470" height="1070" alt="" fetchpriority="high" decoding="async">
-    </picture>
+<main id="top">
+<div id="flight">
+  <section class="leg"><div class="panel hero">
+    <h1><span>Building India’s</span> <span><i>supersonic future.</i></span></h1>
+    <p>We design and build UAV systems.</p>
+  </div></section>
+  <section class="leg"><div class="panel loud"><h2>High-speed aircraft, made&nbsp;in&nbsp;India.</h2></div></section>
+  <section class="leg" id="work"><div class="panel side"><div><h2>Airframe</h2><p>We draw the aircraft, then build it. Structures and composites are done by the same small team.</p></div></div></section>
+  <section class="leg"><div class="panel side"><div><h2>Avionics</h2><p>Flight computer, sensors and wiring, put together as one system and tested with our own flight software.</p></div></div></section>
+  <section class="leg"><div class="panel side"><div><h2>Simulation</h2><p>Loads, airflow and flight are worked out in-house, so a design is tested many times before it is made once.</p></div></div></section>
+  <section class="leg long"><div class="panel side"><div><h2>Software</h2><p>We write the flight control and onboard code ourselves, and fly it in our own simulator before it leaves the lab.</p></div></div></section>
+  <section class="leg gap" aria-hidden="true"></section>
+</div>
+
+<section class="paper" id="vision">
+  <div class="wrap vision-head">
+    <h2 class="words">Sharing our vision with the Prime Minister</h2>
+    <p class="big rise">We shared our vision for Indian aerospace with Prime Minister Narendra Modi at IIT Kharagpur, during the institute’s Platinum Jubilee in November 2026.</p>
   </div>
-  <div class="hero-overlay"></div>
-  <div class="hero-content">
-    <div class="hero-copy">
-      <h1 class="hero-headline">
-        <span class="hero-line">Building India's</span>
-        <span class="hero-line hero-line-is">supersonic future.</span>
-      </h1>
-      <p class="hero-subline">We design and build UAV systems.</p>
+  <div class="opening"><img src="img/modi-1600.webp" srcset="img/modi-900.webp 900w, img/modi-1600.webp 1600w" sizes="100vw" width="1600" height="1195" loading="lazy" decoding="async" alt="Prime Minister Narendra Modi talking with the Naveria team and hosts at IIT Kharagpur"></div>
+  <figure class="wrap pair rise">
+      <div><img src="img/ved-asks.webp" width="640" height="480" loading="lazy" decoding="async" alt="Ved Takte, standing, speaks into a microphone"><img src="img/modi-listens.webp" width="640" height="480" loading="lazy" decoding="async" alt="Prime Minister Narendra Modi listening"></div>
+      <figcaption>Our co-founder Ved Takte sharing what we want to build for India</figcaption>
+  </figure>
+</section>
+
+<section class="paper" id="investors">
+  <div class="wrap">
+    <h2 class="words">We’re proud to be backed by</h2>
+    <ul class="backers">
+      <li><div class="frame"><span><img class="z21" src="img/z21.webp" width="1024" height="512" alt="" loading="lazy"></span></div><h3>z21 ventures</h3><p>Early-stage VC fund, US-India corridor</p></li>
+      <li><div class="frame"><span><img class="pawan" src="img/pawan.webp" width="561" height="527" alt="Pawan Kumar Chandana" loading="lazy"></span></div><h3>Pawan Kumar Chandana</h3><p>Co-founder, Skyroot Aerospace</p></li>
+      <li><div class="frame"><span><img class="aneesh" src="img/aneesh.webp" width="900" height="599" alt="Aneesh Reddy" loading="lazy"></span></div><h3>Aneesh Reddy</h3><p>Founder &amp; CEO, Capillary Technologies</p></li>
+    </ul>
+  </div>
+</section>
+
+<section id="workshop" aria-label="In the workshop">
+  <div class="reel"><div class="track">
+    <figure class="lead"><img src="img/airframe.webp" srcset="img/airframe-1000.webp 1000w, img/airframe.webp 1800w" sizes="100vw" width="1800" height="1362" loading="lazy" decoding="async" alt="Our matte black airframe on a stand, throwing long shadows across a concrete floor"><h2>In the workshop</h2></figure>
+    <figure><div><img src="img/layup.webp" width="960" height="1280" loading="lazy" decoding="async" alt="Two team members finishing carbon-fibre wing parts at a workbench"></div><figcaption>Finishing carbon-fibre parts by hand</figcaption></figure>
+    <figure><div><img src="img/structure.webp" width="1400" height="744" loading="lazy" decoding="async" alt="Structural analysis of a truss fuselage, coloured from blue to red"></div><figcaption>Structural analysis of a fuselage</figcaption></figure>
+    <figure><div><img src="img/composite.webp" width="960" height="1280" loading="lazy" decoding="async" alt="A composite panel sealed under a vacuum bag with resin lines attached"></div><figcaption>Vacuum infusion of a composite skin</figcaption></figure>
+    <figure><div><img src="img/sim.webp" width="1072" height="714" loading="lazy" decoding="async" alt="An F-16 model flying over desert in the Naveria simulator"></div><figcaption>NaveriaOS, our flight software, flying an F-16 model in our own simulator</figcaption></figure>
+  </div></div>
+</section>
+
+<section class="dark" id="team">
+  <div class="wrap">
+    <h2 class="words">Founders</h2>
+    <div class="people">
+      <article class="person rise"><div class="face"><img src="img/aman.avif" alt="Aman Kumar Singh" width="498" height="560" loading="lazy"></div>
+        <h3>Aman Kumar Singh</h3><p class="role">Co-founder, flight software</p>
+        <p>IIT Kharagpur ’25. Aman writes the flight software and the simulation around it: control, onboard code, and the tools that test both.</p>
+        <a href="https://www.linkedin.com/in/aman-kumar-s9/" target="_blank" rel="noopener" aria-label="Aman Kumar Singh on LinkedIn">LinkedIn</a></article>
+      <article class="person rise"><div class="face"><img src="img/ved.avif" alt="Ved Takte" width="498" height="560" loading="lazy"></div>
+        <h3>Ved Takte</h3><p class="role">Co-founder, airframe</p>
+        <p>IIT Kharagpur ’28. Ved designs the airframe and the systems around it: structures, aerodynamics, and how the vehicle comes together as hardware.</p>
+        <a href="https://www.linkedin.com/in/ved-takte/" target="_blank" rel="noopener" aria-label="Ved Takte on LinkedIn">LinkedIn</a></article>
     </div>
   </div>
 </section>
 
-<!-- WORK -->
-<div class="section-wrap" id="work">
-  <div class="section-inner">
-    <div class="section-label reveal">Work</div>
-    <p class="work-lead reveal reveal-delay-1">A small team in India. We design the airframe, write the flight software, and run the simulation in the same place.</p>
-    <ul class="work-pillars reveal reveal-delay-2">
-      <li>
-        <span class="pillar-name">Airframe</span>
-        <span class="pillar-note">Structures and composites.</span>
-      </li>
-      <li>
-        <span class="pillar-name">Software</span>
-        <span class="pillar-note">Flight control and onboard code.</span>
-      </li>
-      <li>
-        <span class="pillar-name">Simulation</span>
-        <span class="pillar-note">Structures and flight, in-house.</span>
-      </li>
+<section class="dark" id="hiring">
+  <div class="wrap">
+    <h2 class="words">Come and build it with us</h2>
+    <ul class="jobs">
+      <li><a href="careers/role.html?id=cad-engineer">CAD Engineer</a></li>
+      <li><a href="careers/role.html?id=cfd-simulation-engineer">CFD Simulation Engineer</a></li>
+      <li><a href="careers/role.html?id=composite-manufacturing">Composite Manufacturing</a></li>
     </ul>
   </div>
-</div>
+</section>
 
-<!-- TEAM -->
-<div class="section-wrap" id="team">
-  <div class="section-inner">
-    <div class="section-label reveal">Team</div>
-    <div class="founders-row">
-      <div class="founder-item reveal reveal-delay-1">
-        <img src="img/aman.avif" alt="Aman Kumar Singh" class="founder-photo" width="112" height="112" loading="lazy" decoding="async">
-        <div class="founder-info">
-          <div class="founder-name">Aman Kumar Singh</div>
-          <div class="founder-role">Co-founder, flight software</div>
-          <p class="founder-bio">IIT Kharagpur ’25. Aman writes the flight software at Naveria, and the simulation that sits around it. Control, onboard code, and the tools used to try that code before it leaves the lab.</p>
-          <p class="founder-bio">He started the company with Ved so software and the airframe could be built in the same place.</p>
-          <a href="https://www.linkedin.com/in/aman-kumar-s9/" target="_blank" class="founder-link">LinkedIn</a>
-        </div>
-      </div>
-      <div class="founder-item reveal reveal-delay-2">
-        <img src="img/ved.avif" alt="Ved Takte" class="founder-photo" width="112" height="112" loading="lazy" decoding="async">
-        <div class="founder-info">
-          <div class="founder-name">Ved Takte</div>
-          <div class="founder-role">Co-founder, airframe</div>
-          <p class="founder-bio">IIT Kharagpur ’28. Ved designs the airframe and the systems around it: structures, aerodynamics, and how the vehicle comes together as hardware.</p>
-          <p class="founder-bio">He started Naveria with Aman to keep a small team close to the aircraft, from first drawing to something that can fly.</p>
-          <a href="https://www.linkedin.com/in/ved-takte/" target="_blank" class="founder-link">LinkedIn</a>
-        </div>
-      </div>
-    </div>
+<section id="contact">
+  <div class="wrap reach">
+    <h2>Get in touch</h2>
+    <div><a class="btn" href="https://cal.com/naveria.space" target="_blank" rel="noopener">Book a call</a>
+    <a class="mail" href="mailto:ved@naveria.space?cc=aman@naveria.space">ved@naveria.space</a></div>
   </div>
-</div>
+  <div class="mark" id="mark" aria-hidden="true"><img src="img/naveria.svg" width="1301" height="260" alt=""><canvas></canvas></div>
+  <footer><span>© 2026 Naveria Space</span><a href="careers/">Careers</a></footer>
+</section>
+</main>
 
-<!-- HIRING -->
-<div class="section-wrap" id="hiring">
-  <div class="section-inner">
-    <div class="section-label reveal">Careers</div>
-    <div class="hiring-header">
-      <h2 class="section-title reveal reveal-delay-1">We’re <em>hiring.</em></h2>
-      <p class="hiring-copy reveal reveal-delay-2">A small team. Open roles in CAD, CFD simulation, and composite manufacturing.</p>
-    </div>
-    <a href="careers/" class="hiring-link reveal reveal-delay-2">See open roles</a>
-  </div>
-</div>
-
-<!-- CONTACT -->
-<div id="contact">
-  <div class="contact-inner">
-    <h2 class="contact-headline reveal">
-      Get in <em>touch.</em>
-    </h2>
-    <div class="contact-actions reveal reveal-delay-1">
-      <a href="https://cal.com/naveria.space" target="_blank" class="contact-btn">Book a call</a>
-      <a href="mailto:ved@naveria.space?cc=aman@naveria.space" class="contact-email">ved@naveria.space</a>
-    </div>
-  </div>
-</div>
-
-<!-- FOOTER -->
-<footer>
-  <div class="footer-logo"><span class="fl-naveria">Naveria</span><span class="fl-space">Space</span></div>
-  <div class="footer-copy">© 2026 Naveria Space · <a href="careers/">Careers</a></div>
-</footer>
-
-<script>
-  // ── THREE.JS STL DRONE FLYBY (after first paint) ──
-  function initJetFlyby() {
-  (function() {
-    const canvas = document.getElementById('jet-canvas');
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.setClearColor(0x000000, 0);
-
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 2000);
-    camera.position.set(0, 3, 22);
-    camera.lookAt(0, 0, 0);
-
-    function resize() {
-      renderer.setSize(window.innerWidth, window.innerHeight);
-      camera.aspect = window.innerWidth / window.innerHeight;
-      camera.updateProjectionMatrix();
-    }
-    resize();
-    window.addEventListener('resize', resize);
-
-    let jetGroup = null;
-    let wireMat, ptMat, glowMat;
-    let flyX = -80, flyY = 0, flyZ = 0;
-    const SPEED = 0.55;
-    let passCount = 0;
-
-    function randomFlyY() { return (Math.random() - 0.5) * 9; }
-    function randomFlyZ() { return 5 + Math.random() * 9; }
-
-    function resetFly() {
-      flyX = -80;
-      flyY = randomFlyY();
-      flyZ = randomFlyZ();
-      passCount++;
-      if (jetGroup) {
-        jetGroup.rotation.z = (passCount % 2 === 0) ? 0.12 : -0.10;
-        jetGroup.rotation.x = -0.04 + (Math.random() - 0.5) * 0.05;
-      }
-    }
-
-    flyY = randomFlyY();
-    flyZ = randomFlyZ();
-
-    // STL Loader inline (no external STLLoader needed - parse manually)
-    function parseSTL(buffer) {
-      const isBinary = (function() {
-        const header = new Uint8Array(buffer, 0, 80);
-        const text = String.fromCharCode(...header.slice(0, 5));
-        if (text === 'solid') {
-          // could still be binary, check triangle count
-          const dv = new DataView(buffer);
-          const triangles = dv.getUint32(80, true);
-          return buffer.byteLength === 84 + triangles * 50;
-        }
-        return true;
-      })();
-
-      const geo = new THREE.BufferGeometry();
-      const positions = [];
-      const normals = [];
-
-      if (isBinary) {
-        const dv = new DataView(buffer);
-        const triangles = dv.getUint32(80, true);
-        let offset = 84;
-        for (let i = 0; i < triangles; i++) {
-          const nx = dv.getFloat32(offset, true); offset += 4;
-          const ny = dv.getFloat32(offset, true); offset += 4;
-          const nz = dv.getFloat32(offset, true); offset += 4;
-          for (let v = 0; v < 3; v++) {
-            positions.push(dv.getFloat32(offset, true)); offset += 4;
-            positions.push(dv.getFloat32(offset, true)); offset += 4;
-            positions.push(dv.getFloat32(offset, true)); offset += 4;
-            normals.push(nx, ny, nz);
-          }
-          offset += 2; // attribute byte count
-        }
-      }
-
-      geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
-      geo.setAttribute('normal',   new THREE.Float32BufferAttribute(normals, 3));
-      return geo;
-    }
-
-    fetch('drone.stl')
-      .then(r => r.arrayBuffer())
-      .then(buf => {
-        const geometry = parseSTL(buf);
-        geometry.center();
-
-        // Auto-scale
-        geometry.computeBoundingBox();
-        const box = geometry.boundingBox;
-        const size = new THREE.Vector3();
-        box.getSize(size);
-        const maxDim = Math.max(size.x, size.y, size.z);
-        const scale = 9 / maxDim;
-
-        // Outer group: handles position + orientation (nose along +X)
-        const group = new THREE.Group();
-        group.rotation.order = 'YXZ';
-        group.rotation.y = Math.PI; // nose faces +X world direction
-        group.rotation.x = 0.06;   // slight nose-up
-        group.rotation.z = 0.14;   // base bank
-
-        // Inner roll group: aileron roll around longitudinal axis (local Z after Y=PI -> world +X)
-        const rollGroup = new THREE.Group();
-        group.add(rollGroup);
-
-        // Wireframe
-        const wireGeo = new THREE.WireframeGeometry(geometry);
-        wireMat = new THREE.LineBasicMaterial({ color: 0xC88F4D, transparent: true, opacity: 0.42 });
-        rollGroup.add(new THREE.LineSegments(wireGeo, wireMat));
-
-        // Glowing points
-        ptMat = new THREE.PointsMaterial({ color: 0xFFBD59, size: 0.055, transparent: true, opacity: 0.55, sizeAttenuation: true });
-        rollGroup.add(new THREE.Points(geometry, ptMat));
-
-        glowMat = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0 });
-
-        // Exhaust streak extends behind travel in local +X (maps to world -X after Y=PI)
-        const trailPts = [];
-        for (let i = 0; i < 40; i++) trailPts.push(size.x * scale * 0.35 + i * 0.3, 0, 0);
-        const trailGeo = new THREE.BufferGeometry();
-        trailGeo.setAttribute('position', new THREE.Float32BufferAttribute(trailPts, 3));
-        const trailMat = new THREE.LineBasicMaterial({ color: 0xC88F4D, transparent: true, opacity: 0.22 });
-        rollGroup.add(new THREE.Line(trailGeo, trailMat));
-
-        // Speed lines - behind the drone in local +X (maps to world -X behind travel)
-        const speedLinesGroup = new THREE.Group();
-        for (let i = 0; i < 14; i++) {
-          const len = 1.5 + Math.random() * 3.5;
-          const linePts = new Float32Array(6);
-          linePts[0] = size.x * scale * 0.3; linePts[1] = 0; linePts[2] = 0;
-          linePts[3] = size.x * scale * 0.3 + len; linePts[4] = 0; linePts[5] = 0;
-          const sg = new THREE.BufferGeometry();
-          sg.setAttribute('position', new THREE.Float32BufferAttribute(linePts, 3));
-          const sm = new THREE.LineBasicMaterial({ color: 0xC88F4D, transparent: true, opacity: 0.15 });
-          const sl = new THREE.Line(sg, sm);
-          sl.position.set(
-            (Math.random() - 0.5) * size.x * scale * 0.6,
-            (Math.random() - 0.5) * size.y * scale * 2,
-            0
-          );
-          speedLinesGroup.add(sl);
-        }
-        rollGroup.add(speedLinesGroup);
-
-        group.scale.setScalar(scale);
-        jetGroup = group;
-        scene.add(group);
-      })
-      .catch(err => console.warn('STL load failed', err));
-
-    // ── MANEUVER STATE ──
-    let maneuver = null;
-    function maybeStartManeuver() {
-      if (Math.random() < 0.30) { // 30% chance per pass
-        // Roll starts right as drone enters screen, completes before exit
-        maneuver = { type: 'aileron_roll', startX: -60 };
-      } else { maneuver = null; }
-    }
-    maybeStartManeuver();
-
-    // ── RENDER LOOP ──
-    let lastTime = 0;
-    function animate(time) {
-      requestAnimationFrame(animate);
-      if (!jetGroup) { renderer.render(scene, camera); return; }
-
-      const dt = Math.min((time - lastTime) / 16.67, 3);
-      lastTime = time;
-
-      const progress = (flyX + 80) / 160;
-      const speedMult = 1.0 + progress * 0.8;
-      flyX += SPEED * speedMult * dt;
-
-      jetGroup.position.set(flyX, flyY, flyZ - 18);
-
-      // Aileron roll - rotates rollGroup around local Z (= world longitudinal axis after Y=PI)
-      let baseBank = (passCount % 2 === 0) ? 0.14 : -0.11;
-      jetGroup.rotation.z = baseBank;
-      if (jetGroup.children[0]) { // rollGroup
-        const rg = jetGroup.children[0];
-        if (maneuver && flyX > maneuver.startX) {
-          // Roll spans full visible flyby: -60 to +60 = 120 units, completes by exit
-          const t = Math.min((flyX - maneuver.startX) / 120, 1);
-          rg.rotation.x = t * Math.PI * 2;
-          if (t >= 1) { rg.rotation.x = 0; maneuver = null; }
-        } else {
-          rg.rotation.x = 0;
-        }
-      }
-
-      const fade = Math.min(
-        Math.min((flyX + 80) / 18, 1),
-        Math.min((80 - flyX) / 18, 1)
-      );
-      wireMat.opacity  = 0.42 * fade;
-      ptMat.opacity    = 0.55 * fade;
-      glowMat.opacity  = 0.28 * fade;
-
-      if (flyX > 85) { resetFly(); maybeStartManeuver(); }
-
-      renderer.render(scene, camera);
-    }
-    animate(0);
-  })();
-  }
-
-  function loadJetFlyby() {
-    if (window.THREE) { initJetFlyby(); return; }
-    const s = document.createElement('script');
-    s.src = 'https://unpkg.com/three@0.158.0/build/three.min.js';
-    s.onload = initJetFlyby;
-    document.body.appendChild(s);
-  }
-
-  if (document.readyState === 'complete') loadJetFlyby();
-  else window.addEventListener('load', loadJetFlyby);
-
-  // Nav scroll state disabled to keep nav fully transparent
-
-  const heroBg = document.getElementById('heroBg');
-  const HERO_SCALE = 1.24;
-  const PARALLAX_FACTOR = 0.12;
-
-  function updateHeroBgTransform() {
-    if (!heroBg) return;
-    const scrollOffset = Math.min(window.scrollY, window.innerHeight) * PARALLAX_FACTOR;
-    heroBg.style.transform = `translateY(${scrollOffset}px) scale(${HERO_SCALE})`;
-  }
-
-  if (heroBg) {
-    updateHeroBgTransform();
-    window.addEventListener('resize', updateHeroBgTransform);
-    window.addEventListener('scroll', updateHeroBgTransform, { passive: true });
-  }
-
-  // Scroll reveals
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
-    });
-  }, { threshold: 0.1 });
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-
-  const navToggle = document.querySelector('.nav-toggle');
-  const navLinks = document.querySelector('.nav-links');
-  if (navToggle && navLinks) {
-    const setMenu = (open) => {
-      navLinks.classList.toggle('is-open', open);
-      navToggle.classList.toggle('is-open', open);
-      navToggle.setAttribute('aria-expanded', open);
-      navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-    };
-    navToggle.addEventListener('click', () => setMenu(!navLinks.classList.contains('is-open')));
-    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
-  }
-</script>
+<script src="js/site.js" defer></script>
+<script src="js/scene.js" defer></script>
+<script src="js/mark.js" defer></script>
 </body>
 </html>
