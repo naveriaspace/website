@@ -87,7 +87,7 @@ figcaption{margin-top:14px;font-size:16px}
 
 /* sideways reel */
 #workshop{background:#000;position:relative}
-.reel{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.reel{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
 .track{display:flex;height:100%;width:max-content;align-items:center;gap:clamp(28px,6vw,110px);padding-right:var(--gut);will-change:transform}
 .lead{position:relative;width:100vw;height:100%;overflow:hidden;flex:none}
 .lead img{width:100%;height:100%;object-fit:cover;object-position:60% 22%;filter:grayscale(1)}
@@ -97,7 +97,7 @@ figcaption{margin-top:14px;font-size:16px}
 .track figure>div{overflow:hidden}
 .track figure>div img{width:100%;height:100%;object-fit:cover}
 .track figure>div{height:min(62vh,78vw);aspect-ratio:1}   /* every photo the same square */
-.track figcaption{color:var(--soft);max-width:26em;height:3em}
+.track figcaption{color:var(--soft);width:0;min-width:100%;height:3em}   /* wraps to the photo, never widens it */
 
 /* founders, roles */
 .dark{background:#000}
@@ -149,7 +149,12 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
   .vision-head{grid-template-columns:minmax(0,1fr)}
   .people{grid-template-columns:repeat(2,minmax(0,1fr))}.people .person:first-child{grid-column:auto}
   .opening{height:auto;aspect-ratio:4/3}
-  .lead img{object-position:88% 22%}
+}
+@media(max-aspect-ratio:1/1){   /* upright screens: show the whole aircraft instead of a crop */
+  .lead{display:flex;flex-direction:column;justify-content:center;gap:clamp(20px,3vh,36px)}
+  .lead img{height:auto}
+  .lead::after{display:none}
+  .lead h2{position:static;order:-1;margin-inline:var(--gut)}
 }
 @media(max-width:620px){
   .people,.pair div{grid-template-columns:minmax(0,1fr)}.people{gap:48px}
