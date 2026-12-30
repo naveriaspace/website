@@ -386,7 +386,7 @@
       for (const ch of line.textContent) { x.fillText(ch, px, py); px += x.measureText(ch).width - size * .04; }
     });
     gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, tTitle); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
-    titleBox = { x: r.left - pad, y: r.top + scrollY - pad, w: r.width + pad * 2, h: r.height + pad * 2 };
+    titleBox = { x: r.left - pad, y: r.top - title.closest('.panel').getBoundingClientRect().top - pad, w: r.width + pad * 2, h: r.height + pad * 2 };
   }
 
   // ---------- light and camera for each scene ----------
@@ -425,6 +425,7 @@
   }
   function draw(now) {
     raf = 0; if (!t0) { t0 = now; last = now - 16; }
+    if (canvas.clientWidth !== W || canvas.clientHeight !== H) size(); // phones grow the page after load, so always match it
     const gap = now - last, dt = Math.min(gap / 1000, .05); last = now;
     slow = gap > 30 && gap < 400 ? slow + 1 : Math.max(slow - 1, 0);
     if (slow > 24 && soft > .3) { soft = Math.max(soft * .8, .3); slow = 0; back(); }
@@ -495,7 +496,7 @@
   const seen = new Set(), io = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)); live = seen.size > 0; canvas.style.visibility = live ? '' : 'hidden'; ask(); });
   size(); io.observe(flight); io.observe(contact);
   (document.fonts ? Promise.all([document.fonts.load('700 40px "Space Grotesk"'), document.fonts.load('italic 500 40px "Space Grotesk"')]) : Promise.resolve()).then(() => { drawTitle(); ask(); }, () => {});
-  let rw = innerWidth; addEventListener('resize', () => { if (innerWidth !== rw || !small) { rw = innerWidth; size(); } ask(); });
+  addEventListener('resize', ask);
   addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; } }, { passive: true });
   if (still) addEventListener('scroll', ask, { passive: true });
   document.addEventListener('visibilitychange', ask);
